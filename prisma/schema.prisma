@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Asteroid {
+  id              String          @id
+  name            String
+  diameterMinM    Float           @map("diameter_min_m")
+  diameterMaxM    Float           @map("diameter_max_m")
+  isHazardous     Boolean         @map("is_hazardous")
+  nasaJplUrl      String          @map("nasa_jpl_url")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+  closeApproaches CloseApproach[]
+
+  @@map("ASTEROIDS")
+}
+
+model CloseApproach {
+  id             String   @id @default(uuid())
+  asteroidId     String   @map("asteroid_id")
+  approachDate   DateTime @map("approach_date") @db.Date
+  velocityKmH    Float    @map("velocity_km_h")
+  missDistanceKm Float    @map("miss_distance_km")
+  orbitingBody   String   @map("orbiting_body")
+  asteroid       Asteroid @relation(fields: [asteroidId], references: [id], onDelete: Cascade)
+
+  @@index([asteroidId])
+  @@map("CLOSE_APPROACHES")
+}
+
+model SyncLog {
+  id           String   @id @default(uuid())
+  startDate    DateTime @map("start_date") @db.Date
+  endDate      DateTime @map("end_date") @db.Date
+  syncedAt     DateTime @default(now()) @map("synced_at")
+  totalRecords Int      @map("total_records")
+
+  @@map("SYNC_LOGS")
+}
