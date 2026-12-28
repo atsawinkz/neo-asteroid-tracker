@@ -25,8 +25,6 @@ flowchart LR
     API -->|3. Normalize & Upsert| DB
 ```
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full blueprint.
-
 ## Tech Stack
 
 - Next.js (App Router) + TypeScript
